@@ -100,3 +100,12 @@ jobs:
       uses: github/codeql-action/analyze@v4
       with:
         category: "/language:${{matrix.language}}"
+        output: ../results
+
+    - name: Upload SARIF as Workflow Artifact
+      uses: actions/upload-artifact@v4
+      if: always() # Ensures the artifact uploads even if earlier steps fail
+      with:
+        name: codeql-sarif-results
+        path: ../results/*.sarif
+        retention-days: 14
