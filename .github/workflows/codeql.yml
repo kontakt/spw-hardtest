@@ -76,6 +76,8 @@ jobs:
         patterns: |
           +**/*.cs
           -**/RobustToolbox/**/*.cs
+          -**/*.g.cs
+        severity: error,warning
         input: sarif-results/csharp.sarif
         output: sarif-results/csharp.sarif
 
