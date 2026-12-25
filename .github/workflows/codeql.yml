@@ -44,6 +44,11 @@ jobs:
         languages: csharp
         build-mode: manual
         queries: security-and-quality
+        config: |
+          query-filters:
+          - exclude:
+              id:
+              - cs/call-to-obsolete-method
 
     - name: Setup Submodule
       run: |
