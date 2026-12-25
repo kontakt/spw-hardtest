@@ -7,22 +7,22 @@ on:
     branches: [ "master" ]
   schedule:
     - cron: '42 15 * * 3'
+    
+permissions:
+  # required for all workflows
+  security-events: write
 
+  # required to fetch internal or private CodeQL packs
+  packages: read
+
+  # only required for workflows in private repositories
+  actions: read
+  contents: read
+    
 jobs:
   client-and-server:
     name: Analyze (${{ matrix.project }})
-
     runs-on: 'ubuntu-latest'
-    permissions:
-      # required for all workflows
-      security-events: write
-
-      # required to fetch internal or private CodeQL packs
-      packages: read
-
-      # only required for workflows in private repositories
-      actions: read
-      contents: read
 
     strategy:
       fail-fast: false
@@ -60,7 +60,7 @@ jobs:
         git submodule update --init --recursive
 
     - name: Build Project
-      run: dotnet build ${{ matrix.project }}/${{ matrix.project }}.csproj --configuration Release
+      run: dotnet build ${{ matrix.project }} --configuration Release
 
     - name: Perform CodeQL Analysis
       uses: github/codeql-action/analyze@v4
@@ -88,16 +88,6 @@ jobs:
   everything-else:
       name: Analyze (${{ matrix.language }})
       runs-on: 'ubuntu-latest'
-      permissions:
-        # required for all workflows
-        security-events: write
-  
-        # required to fetch internal or private CodeQL packs
-        packages: read
-  
-        # only required for workflows in private repositories
-        actions: read
-        contents: read
   
       strategy:
         fail-fast: false
@@ -126,5 +116,3 @@ jobs:
         uses: github/codeql-action/analyze@v4
         with:
           category: "/language:${{matrix.language}}"
-
-          
