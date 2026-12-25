@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [Content.Client Content.Server]
+        project: [Content.Client, Content.Server]
     steps:
     - name: Checkout repository
       uses: actions/checkout@v7
