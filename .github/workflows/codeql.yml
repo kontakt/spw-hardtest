@@ -95,7 +95,21 @@ jobs:
       run: dotnet build Content.Client/Content.Client.csproj --configuration Release
 
     - name: Perform CodeQL Analysis
-      id: analyze
       uses: github/codeql-action/analyze@v4
       with:
         category: "/language:${{matrix.language}}"
+        output: sarif-results
+        upload: failure-only
+
+    - name: filter-sarif
+      uses: advanced-security/filter-sarif@v1.1
+      with:
+        patterns: |
+          -**/*RobustToolbox*.cs
+        input: sarif-results/csharp.sarif
+        output: sarif-results/csharp.sarif
+
+    - name: Upload SARIF
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: sarif-results/*.sarif
