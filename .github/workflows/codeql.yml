@@ -74,7 +74,8 @@ jobs:
       uses: advanced-security/filter-sarif@v1.1
       with:
         patterns: |
-          -**/*RobustToolbox*.cs
+          +**/*.cs
+          -**/RobustToolbox/**/*.cs
         input: sarif-results/csharp.sarif
         output: sarif-results/csharp.sarif
 
@@ -82,3 +83,10 @@ jobs:
       uses: github/codeql-action/upload-sarif@v4
       with:
         sarif_file: sarif-results/csharp.sarif
+        
+    - name: Upload loc as a Build Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: sarif-results
+        path: sarif-results
+        retention-days: 1
